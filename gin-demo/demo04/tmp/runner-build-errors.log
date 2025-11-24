@@ -1,0 +1,4 @@
+# demo04
+.\main.go:30:11: not enough arguments in call to r.Static
+	have (string)
+	want (string, string)

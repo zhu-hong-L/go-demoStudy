@@ -1,0 +1,62 @@
+{{define "default/goods.html"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}}</title>
+    <link rel="stylesheet" href="static/css/base.css">
+    
+</head>
+<body>
+
+    {{template "public/page-handler.html" .}}
+    <h1>我是一级标题</h1>
+    <h2>{{.title}}</h2>
+
+    {{if ge .score 90}}
+    <p>优秀</p>
+    {{else if ge .score 80}}
+    <p>良好</p>
+    {{end}}
+
+    <!-- 循环遍历切片 -->
+    <ul>
+         {{range $key,$value := .hobby}}
+        <li>{{$key}}----- {{$value}}</li>
+          {{end}}
+    </ul>
+
+     <!-- 循环遍历数组 -->
+    <ul>
+         {{range $key,$value := .newsList}}
+        <li>{{$key}}----- {{$value.Name}}---{{$value.Age}}----{{$value.Bobby}}</li>
+          {{end}}
+    </ul>
+  
+    <!-- // 循环遍历map -->
+    <br>
+    <ul>
+        {{range $key,$value := .testSlice}}
+        <li>{{$key}}----- {{$value}}</li>
+        {{else}}
+        <P>testSlice没有数据</P>
+        {{end}}
+    </ul>
+
+    <!-- 使用with 渲染map数据 -->
+    <br>
+    <ul>
+        {{with .news}}
+        <li>{{.Name}}---{{.Age}}----{{.Bobby}}</li>
+        {{else}}
+        <P>news没有数据</P>
+        {{end}}
+    </ul>
+
+    <br>
+    <P>{{.date}}</P>
+    <p>当前时间：{{UnixToTime .date}}</p>
+</body>
+</html>
+{{end}}

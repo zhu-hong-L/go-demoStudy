@@ -1,0 +1,2 @@
+# demo06/controllers/admin
+controllers\admin\adminController.go:58:11: undefined: dst
